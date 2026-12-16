@@ -1,0 +1,1280 @@
+[
+    {
+        "type": "decision",
+        "description": "The application is a standalone Angular component with no NgModule, router, services, or backend calls.",
+        "source_file": "architecture.md",
+        "location": "1. Overview"
+    },
+    {
+        "type": "decision",
+        "description": "All data resides in memory within component fields, resetting on page reload.",
+        "source_file": "architecture.md",
+        "location": "1. Overview"
+    },
+    {
+        "type": "decision",
+        "description": "The application is bootstrapped without an ApplicationConfig, meaning no router, HttpClient, animations provider, or other application-level providers are registered.",
+        "source_file": "architecture.md",
+        "location": "3.1 Bootstrap flow"
+    },
+    {
+        "type": "decision",
+        "description": "The single AppComponent handles all roles: layout shell, view, state container, and business-logic holder.",
+        "source_file": "architecture.md",
+        "location": "3.2 Component architecture"
+    },
+    {
+        "type": "decision",
+        "description": "The build uses the @angular/build:application builder for production and @angular/build:dev-server for development.",
+        "source_file": "architecture.md",
+        "location": "4. Build architecture"
+    },
+    {
+        "type": "dependency",
+        "description": "The application depends on zone.js for change detection.",
+        "source_file": "architecture.md",
+        "location": "3.1 Bootstrap flow"
+    },
+    {
+        "type": "dependency",
+        "description": "The AppComponent imports CommonModule and FormsModule.",
+        "source_file": "architecture.md",
+        "location": "3.2 Component architecture"
+    },
+    {
+        "type": "warning",
+        "description": "There is no test target in angular.json, although package.json defines a test script.",
+        "source_file": "architecture.md",
+        "location": "4. Build architecture"
+    },
+    {
+        "type": "warning",
+        "description": "Projects have no declared type or interface, and Task.project is a free string with no reference to the projects array.",
+        "source_file": "architecture.md",
+        "location": "3.4 Data model"
+    },
+    {
+        "type": "warning",
+        "description": "Bootstrap errors are only logged with console.error.",
+        "source_file": "architecture.md",
+        "location": "3.1 Bootstrap flow"
+    },
+    {
+        "type": "decision",
+        "description": "All logic is centralized in the AppComponent class with no services, stores, pipes, or utility modules.",
+        "source_file": "business-logic.md",
+        "location": "Business Logic"
+    },
+    {
+        "type": "decision",
+        "description": "Domain values for TaskStatus, Priority, Filter value, and Project names are defined with specific Hebrew to English mappings.",
+        "source_file": "business-logic.md",
+        "location": "1. Domain values"
+    },
+    {
+        "type": "decision",
+        "description": "Initial state values are hard-coded for tasks, projects, filterStatus, showForm, nextId, draft, and today.",
+        "source_file": "business-logic.md",
+        "location": "2. Initial state"
+    },
+    {
+        "type": "decision",
+        "description": "The `visibleTasks` getter creates a new array on each evaluation when a filter is active, potentially impacting performance.",
+        "source_file": "business-logic.md",
+        "location": "3.1 `get visibleTasks(): Task[]`"
+    },
+    {
+        "type": "decision",
+        "description": "The `toggleTask` function mutates the task object in place, while other write operations replace the `tasks` array immutably.",
+        "source_file": "business-logic.md",
+        "location": "3.4 `toggleTask(task: Task): void`"
+    },
+    {
+        "type": "decision",
+        "description": "The `addTask` function precludes empty or whitespace-only titles, trims the description, and prepends new tasks to the list.",
+        "source_file": "business-logic.md",
+        "location": "3.8 `addTask(): void`"
+    },
+    {
+        "type": "decision",
+        "description": "State updates follow immutable patterns for `addTask` and `deleteTask`, but mutable patterns for `toggleTask`.",
+        "source_file": "business-logic.md",
+        "location": "5. State-update patterns"
+    },
+    {
+        "type": "warning",
+        "description": "The `filterStatus` variable is inferred as a string by TypeScript, not as the intended `TaskStatus | 'הכל'` type.",
+        "source_file": "business-logic.md",
+        "location": "1. Domain values"
+    },
+    {
+        "type": "warning",
+        "description": "Tasks reference projects by name string only, with no enforcement of project existence.",
+        "source_file": "business-logic.md",
+        "location": "6. Relationships between entities"
+    },
+    {
+        "type": "warning",
+        "description": "Project progress is independent of tasks and is assumed to be placeholder sample data.",
+        "source_file": "business-logic.md",
+        "location": "6. Relationships between entities"
+    },
+    {
+        "type": "dependency",
+        "description": "Zone.js is used for change detection.",
+        "source_file": "business-logic.md",
+        "location": "5. State-update patterns"
+    },
+    {
+        "type": "dependency",
+        "description": "Angular core, common, forms, platform-browser, compiler, and router packages are used with declared version ^20.0.0 and installed version 20.3.36.",
+        "source_file": "dependencies.md",
+        "location": "1. Runtime dependencies (`dependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "zone.js is used with declared version ~0.15.0 and installed version 0.15.1.",
+        "source_file": "dependencies.md",
+        "location": "1. Runtime dependencies (`dependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "rxjs is used as a peer dependency with declared version ~7.8.0 and installed version 7.8.2.",
+        "source_file": "dependencies.md",
+        "location": "1. Runtime dependencies (`dependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "tslib is used with declared version ^2.3.0 and installed version 2.9.1.",
+        "source_file": "dependencies.md",
+        "location": "1. Runtime dependencies (`dependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/router and @angular/animations are declared but not used.",
+        "source_file": "dependencies.md",
+        "location": "1. Runtime dependencies (`dependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/cli, @angular/build, and @angular/compiler-cli are used as development dependencies with declared version ^20.0.0 and installed versions 20.3.43 and 20.3.36 respectively.",
+        "source_file": "dependencies.md",
+        "location": "2. Development dependencies (`devDependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "typescript is used as a development dependency with declared version ~5.8.0 and installed version 5.8.3.",
+        "source_file": "dependencies.md",
+        "location": "2. Development dependencies (`devDependencies`)"
+    },
+    {
+        "type": "dependency",
+        "description": "Google Fonts: Heebo (weights 400-800) is used as an external runtime resource.",
+        "source_file": "dependencies.md",
+        "location": "3. External (non-npm) runtime resources"
+    },
+    {
+        "type": "warning",
+        "description": "The `test` npm script is not functional as configured because `angular.json` has no `test` target and no test framework is declared.",
+        "source_file": "dependencies.md",
+        "location": "5. npm scripts"
+    },
+    {
+        "type": "decision",
+        "description": "UI text is in Hebrew with English translations provided for readability.",
+        "source_file": "features.md",
+        "location": "Features"
+    },
+    {
+        "type": "decision",
+        "description": "The app starts with 4 sample tasks.",
+        "source_file": "features.md",
+        "location": "1. Task list display"
+    },
+    {
+        "type": "decision",
+        "description": "The default filter for tasks is 'הכל' (All).",
+        "source_file": "features.md",
+        "location": "2. Filter tasks by status"
+    },
+    {
+        "type": "decision",
+        "description": "The sidebar footer shows a hard-coded sample user.",
+        "source_file": "features.md",
+        "location": "3. Sidebar navigation"
+    },
+    {
+        "type": "decision",
+        "description": "New tasks always have the status 'פתוחה' (Open) and are placed at the top of the list.",
+        "source_file": "features.md",
+        "location": "4. Create a new task"
+    },
+    {
+        "type": "decision",
+        "description": "Task completion toggle behavior: 'הושלמה' (Completed) tasks become 'פתוחה' (Open), and any other status becomes 'הושלמה' (Completed).",
+        "source_file": "features.md",
+        "location": "5. Toggle task completion"
+    },
+    {
+        "type": "decision",
+        "description": "Tasks are deleted immediately without confirmation or undo.",
+        "source_file": "features.md",
+        "location": "6. Delete a task"
+    },
+    {
+        "type": "decision",
+        "description": "Summary statistics cards are computed from the full `tasks` array, not the filtered list.",
+        "source_file": "features.md",
+        "location": "7. Summary statistics cards"
+    },
+    {
+        "type": "decision",
+        "description": "Progress values for projects are hard-coded and do not change with task updates.",
+        "source_file": "features.md",
+        "location": "8. Projects overview"
+    },
+    {
+        "type": "decision",
+        "description": "The greeting 'בוקר טוב 👋' ('Good morning') is static and does not depend on the time of day.",
+        "source_file": "features.md",
+        "location": "9. Localized date"
+    },
+    {
+        "type": "decision",
+        "description": "Responsive layout rules are implemented using CSS only.",
+        "source_file": "features.md",
+        "location": "11. Responsive layout"
+    },
+    {
+        "type": "decision",
+        "description": "The Heebo font is loaded from Google Fonts for the RTL/Hebrew UI.",
+        "source_file": "features.md",
+        "location": "12. RTL / Hebrew UI"
+    },
+    {
+        "type": "warning",
+        "description": "The 'assignee' field is stored on every task but is not displayed anywhere in the task list.",
+        "source_file": "features.md",
+        "location": "1. Task list display"
+    },
+    {
+        "type": "warning",
+        "description": "The 'dueDate' is displayed as a raw string and is not formatted.",
+        "source_file": "features.md",
+        "location": "1. Task list display"
+    },
+    {
+        "type": "warning",
+        "description": "The 'Task board' button in the sidebar has no click handler and does nothing when clicked.",
+        "source_file": "features.md",
+        "location": "3. Sidebar navigation"
+    },
+    {
+        "type": "warning",
+        "description": "The 'active' highlight in the sidebar is static and does not move to the 'Completed tasks' button when used.",
+        "source_file": "features.md",
+        "location": "3. Sidebar navigation"
+    },
+    {
+        "type": "warning",
+        "description": "If the title of a new task is empty, the modal stays open and no error message is shown.",
+        "source_file": "features.md",
+        "location": "4. Create a new task"
+    },
+    {
+        "type": "warning",
+        "description": "Tasks cannot be set to 'In progress' from the UI; only the seed data contains in-progress tasks.",
+        "source_file": "features.md",
+        "location": "5. Toggle task completion"
+    },
+    {
+        "type": "warning",
+        "description": "Projects cannot be created, edited, or deleted.",
+        "source_file": "features.md",
+        "location": "8. Projects overview"
+    },
+    {
+        "type": "decision",
+        "description": "Use Angular 20 with standalone components and no NgModules.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-1: Angular 20 with standalone components (no NgModules)"
+    },
+    {
+        "type": "decision",
+        "description": "Create a single-component, single-file application for simplicity and ease of reading.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-2: Single-component, single-file application"
+    },
+    {
+        "type": "decision",
+        "description": "Store data in memory with no persistence or backend, resetting on refresh.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-3: In-memory state only, with no persistence and no backend"
+    },
+    {
+        "type": "decision",
+        "description": "Use Zone.js-based change detection, relying on default behavior.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-4: Zone.js-based change detection"
+    },
+    {
+        "type": "decision",
+        "description": "Utilize template-driven forms with `FormsModule` and `ngModel`.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-5: Template-driven forms (`FormsModule` + `ngModel`)"
+    },
+    {
+        "type": "decision",
+        "description": "Employ legacy structural directives (`*ngFor`, `*ngIf`) instead of built-in control flow.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-6: Legacy structural directives instead of built-in control flow"
+    },
+    {
+        "type": "decision",
+        "description": "Use plain class fields for state management, avoiding signals or RxJS.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-7: Plain class fields for state (no signals, no RxJS)"
+    },
+    {
+        "type": "decision",
+        "description": "Implement a strongly-typed domain with Hebrew string-literal unions for a Hebrew-only UI.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-8: Strongly-typed domain with Hebrew string-literal unions"
+    },
+    {
+        "type": "decision",
+        "description": "Design a Hebrew, RTL-first UI without using Angular i18n.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-9: Hebrew, RTL-first UI"
+    },
+    {
+        "type": "decision",
+        "description": "Use inline, minified component styles with minimal global CSS and no CSS framework.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-10: Inline, minified component styles + minimal global CSS"
+    },
+    {
+        "type": "decision",
+        "description": "Implement responsive design using CSS media queries only.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-11: Responsive design with CSS media queries only"
+    },
+    {
+        "type": "decision",
+        "description": "Enable strict TypeScript and strict Angular template checking.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-12: Strict TypeScript and strict Angular template checking"
+    },
+    {
+        "type": "decision",
+        "description": "Use the modern esbuild-based build system with default production and development configurations.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-13: Modern esbuild-based build system"
+    },
+    {
+        "type": "decision",
+        "description": "Generate sequential IDs on the client side, starting from 5.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-14: Client-generated sequential IDs"
+    },
+    {
+        "type": "decision",
+        "description": "Use a mix of immutable and mutable updates for state management.",
+        "source_file": "technical-decisions.md",
+        "location": "TD-15: Mixed immutable / mutable updates"
+    },
+    {
+        "type": "warning",
+        "description": "No persistence. All tasks, including new and changed ones, are lost on page reload.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "1. Data and persistence"
+    },
+    {
+        "type": "warning",
+        "description": "Delete has no confirmation and no undo. One click on '×' removes the task permanently.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "1. Data and persistence"
+    },
+    {
+        "type": "warning",
+        "description": "`nextId` is hard-coded to `5`. If the seed data changes and the counter is not updated, IDs could collide.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "1. Data and persistence"
+    },
+    {
+        "type": "warning",
+        "description": "The 'In progress' status cannot be set from the UI. `toggleTask` only switches between Completed and Open.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "Completing and then un-completing an in-progress task leaves it as Open. The original status is lost.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "Existing tasks cannot be edited. There is no edit flow.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "Project progress and the 'Active' label are hard-coded. They are not derived from tasks and can contradict the task data.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "The project list is defined twice: in the `projects` array and again as hard-coded `<option>`s in the form. Changing one does not update the other.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "`assignee` is collected in the form but never displayed.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "The due date is shown as a raw `YYYY-MM-DD` string. There is no overdue indication.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "The 'High priority' stat includes completed tasks.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "No stat card shows the number of Open tasks.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "2. Functional limitations"
+    },
+    {
+        "type": "warning",
+        "description": "The 'Task board' nav button has no click handler. After 'Completed tasks' is used, the sidebar offers no way back to 'All'.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "The nav `active` class is static. It always highlights 'Task board', even when the completed filter is active.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "Saving with an empty title does nothing and shows no message. The `required` attribute gives no feedback either.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "`title` is stored untrimmed, while `description` is trimmed. Leading and trailing spaces in a title are kept.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "The welcome text 'Good morning' is static and ignores the time of day.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "`today` is computed once, so it goes stale if the page stays open past midnight.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "The sidebar user ('YA' / 'sample user') is hard-coded placeholder content.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "Below 650px the sidebar is hidden with no replacement menu, so the 'Completed tasks' shortcut is unavailable on small screens.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "When a filter is active, toggling a task makes it vanish from the list right away, with no feedback.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "3. UI / UX issues"
+    },
+    {
+        "type": "warning",
+        "description": "The modal has no `role='dialog'`, no `aria-modal`, no focus trap, no initial focus and no Escape-key handling.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "4. Accessibility"
+    },
+    {
+        "type": "warning",
+        "description": "The modal close '×' button has no `aria-label`.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "4. Accessibility"
+    },
+    {
+        "type": "warning",
+        "description": "The check-button `aria-label` ('change status') does not say which task it belongs to or what its current state is.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "4. Accessibility"
+    },
+    {
+        "type": "warning",
+        "description": "Status and priority are partly shown through color. Text labels are also present. (Contrast was not measured.)",
+        "source_file": "warnings-and-limitations.md",
+        "location": "4. Accessibility"
+    },
+    {
+        "type": "warning",
+        "description": "Deprecated APIs: `*ngFor` and `*ngIf` are marked `@deprecated 20.0` in the installed `@angular/common`, with 'intent to remove in v22'.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "Everything (layout, state, logic, about 100 lines of template and minified CSS) is in one file. This is hard to scale, test or reuse.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "Component CSS is minified onto a single line. It is hard to read, diff or review.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "`filterStatus` is inferred as `string`, which weakens type safety around the filter.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "`projects` has no declared interface.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "Hebrew literals are used as domain identifiers. Renaming a label means changing logic, and translating the UI would require a refactor.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "The state-update style is mixed: immutable for add/delete, mutable for toggle. Switching to `OnPush` or signals would break the toggle.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "`*ngFor` has no `trackBy`. With the array replaced on add and delete, DOM rows may be re-created. (The performance impact is negligible at this data size.)",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "The `visibleTasks` getter and the `countStatus` / `countPriority` methods run on every change-detection cycle. This is fine for small lists and could become costly with large ones. (Assumption about scale.)",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "warning",
+        "description": "`npm test` is not functional. `package.json` defines 'test': 'ng test', but `angular.json` has no `test` target, there is no test framework dependency, no `tsconfig.spec.json` and no `*.spec.ts` files.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "There are no automated tests of any kind.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "`@angular/router` and `@angular/animations` are installed but unused. (Assumption: with tree-shaking they probably do not affect bundle size, but they add install weight.)",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "No bundle `budgets` are configured for production builds.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "No linter or formatter configuration (ESLint, Prettier) is present.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "The README does not state which Node.js version is required ('a supported version'). Angular 20 has specific Node.js requirements.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "warning",
+        "description": "The Google Fonts stylesheet is loaded from a third-party domain on every page load. This sends the user's IP address to Google, and the intended font is missing when offline.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "7. Security and privacy"
+    },
+    {
+        "type": "warning",
+        "description": "There is no authentication or authorization. The displayed 'system administrator' user is decorative.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "7. Security and privacy"
+    },
+    {
+        "type": "warning",
+        "description": "User input is rendered only through Angular interpolation (`{{ }}`), which escapes HTML. No `innerHTML` or `bypassSecurityTrust*` usage was found.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "7. Security and privacy"
+    },
+    {
+        "type": "warning",
+        "description": "The installed Angular typings state that `NgIf` and `NgFor` are intended to be removed in v22. Angular's `ng generate @angular/core:control-flow` schematic exists for this migration.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "8. Upgrade warnings"
+    },
+    {
+        "type": "warning",
+        "description": "A future move to zoneless change detection, which newer Angular versions encourage, would require changing `toggleTask` to an immutable update or using signals. Otherwise toggles might not re-render.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "8. Upgrade warnings"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/common",
+        "source_file": "warnings-and-limitations.md",
+        "location": "5. Code quality and maintainability"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/router",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/animations",
+        "source_file": "warnings-and-limitations.md",
+        "location": "6. Build, tooling and testing"
+    },
+    {
+        "type": "decision",
+        "description": "The application is structured as a single-file, single-component Angular application using the standalone component API.",
+        "source_file": "architecture.md",
+        "location": "Application Architecture"
+    },
+    {
+        "type": "decision",
+        "description": "The application uses TypeScript for type safety, including type aliases for TaskStatus and Priority, and an interface for Task.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "decision",
+        "description": "All state is managed directly within the AppComponent class fields, with no external state management libraries or Angular services.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "decision",
+        "description": "The application uses Angular's default change detection mechanism (zone.js-based dirty checking) for re-rendering the component.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "decision",
+        "description": "The application imports CommonModule for structural directives and FormsModule for two-way data binding.",
+        "source_file": "architecture.md",
+        "location": "Main Components and Their Responsibilities"
+    },
+    {
+        "type": "dependency",
+        "description": "Angular framework, specifically Angular 14+ for the standalone component API.",
+        "source_file": "architecture.md",
+        "location": "Application Architecture"
+    },
+    {
+        "type": "dependency",
+        "description": "zone.js for Angular's change detection mechanism.",
+        "source_file": "architecture.md",
+        "location": "Application Startup Flow"
+    },
+    {
+        "type": "dependency",
+        "description": "esbuild and Vite as part of the Angular application builder toolchain.",
+        "source_file": "architecture.md",
+        "location": "Application Architecture"
+    },
+    {
+        "type": "warning",
+        "description": "There is no runtime validation for TaskStatus and Priority types, relying solely on TypeScript compile-time checks.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "warning",
+        "description": "All data is held in component memory with no persistence, meaning a page refresh resets the application to its initial state.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "warning",
+        "description": "The project progress values are static and hard-coded, with no connection to actual task data.",
+        "source_file": "architecture.md",
+        "location": "Data Models and State Management"
+    },
+    {
+        "type": "decision",
+        "description": "All logic is contained in a single file `src/app/app.component.ts`.",
+        "source_file": "business-logic.md",
+        "location": "Business Logic"
+    },
+    {
+        "type": "decision",
+        "description": "The `visibleTasks` getter returns the full `tasks` array if `filterStatus` is 'הכל' ('All'), otherwise it filters tasks by status.",
+        "source_file": "business-logic.md",
+        "location": "`get visibleTasks(): Task[]` — lines 117–119"
+    },
+    {
+        "type": "decision",
+        "description": "The `countStatus` and `countPriority` methods count tasks across the full `tasks` array, not just the currently visible ones.",
+        "source_file": "business-logic.md",
+        "location": "`countStatus(status: TaskStatus): number` — line 120"
+    },
+    {
+        "type": "decision",
+        "description": "The `toggleTask` method toggles a task between 'Completed' and 'Open', treating 'In Progress' as 'Open'.",
+        "source_file": "business-logic.md",
+        "location": "`toggleTask(task: Task): void` — line 122"
+    },
+    {
+        "type": "decision",
+        "description": "The `deleteTask` method removes a task permanently from the in-memory list without confirmation.",
+        "source_file": "business-logic.md",
+        "location": "`deleteTask(id: number): void` — line 123"
+    },
+    {
+        "type": "decision",
+        "description": "The `openNewTask` method resets the form draft to defaults and shows the modal, discarding any previous unsaved data.",
+        "source_file": "business-logic.md",
+        "location": "`openNewTask(): void` — line 124"
+    },
+    {
+        "type": "decision",
+        "description": "The `addTask` method validates the form, creates a new task with a unique ID, and prepends it to the `tasks` array.",
+        "source_file": "business-logic.md",
+        "location": "`addTask(): void` — lines 126–129"
+    },
+    {
+        "type": "decision",
+        "description": "The `emptyDraft` method returns a fresh default form state with specific defaults for project and priority.",
+        "source_file": "business-logic.md",
+        "location": "`private emptyDraft(): Omit<Task, 'id' | 'status'>` — lines 130–132"
+    },
+    {
+        "type": "warning",
+        "description": "The `filterStatus` is typed as `string`, not `TaskStatus`, which could lead to an empty list if an arbitrary string is passed.",
+        "source_file": "business-logic.md",
+        "location": "`get visibleTasks(): Task[]` — lines 117–119"
+    },
+    {
+        "type": "warning",
+        "description": "The `toggleTask` method permanently loses the 'In Progress' state after toggling a task to 'Completed'.",
+        "source_file": "business-logic.md",
+        "location": "`toggleTask(task: Task): void` — line 122"
+    },
+    {
+        "type": "warning",
+        "description": "Task deletion is immediate and permanent within the session, with no undo or confirmation.",
+        "source_file": "business-logic.md",
+        "location": "`deleteTask(id: number): void` — line 123"
+    },
+    {
+        "type": "warning",
+        "description": "The application has minimal data validation, with only one check for a non-empty task title.",
+        "source_file": "business-logic.md",
+        "location": "Data Validation"
+    },
+    {
+        "type": "warning",
+        "description": "The HTML `required` attribute on the title input provides browser-level validation, but the Angular form submission does not check `form.valid`, leading to potential inconsistencies.",
+        "source_file": "business-logic.md",
+        "location": "Data Validation"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/core ^20.0.0 - The core Angular framework providing essential features like @Component decorator, bootstrapApplication, dependency injection, and change detection.",
+        "source_file": "dependencies.md",
+        "location": "@angular/core"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/common ^20.0.0 - Angular common utilities including CommonModule with directives like NgIf, NgFor, and pipes for date/currency formatting.",
+        "source_file": "dependencies.md",
+        "location": "@angular/common"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/forms ^20.0.0 - Angular reactive and template-driven forms module, enabling ngModel and two-way data binding.",
+        "source_file": "dependencies.md",
+        "location": "@angular/forms"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/platform-browser ^20.0.0 - Angular browser platform providing bootstrapApplication and browser-specific rendering infrastructure.",
+        "source_file": "dependencies.md",
+        "location": "@angular/platform-browser"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/animations ^20.0.0 - Angular animation system with BrowserAnimationsModule and animation DSL, though currently unused in the application.",
+        "source_file": "dependencies.md",
+        "location": "@angular/animations"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/router ^20.0.0 - Angular client-side routing module, listed as a dependency but not currently used in the application.",
+        "source_file": "dependencies.md",
+        "location": "@angular/router"
+    },
+    {
+        "type": "dependency",
+        "description": "rxjs ~7.8.0 - Reactive Extensions for JavaScript, providing Observable, Subject, and operators. Used indirectly by Angular internals but not directly imported in application code.",
+        "source_file": "dependencies.md",
+        "location": "rxjs"
+    },
+    {
+        "type": "dependency",
+        "description": "tslib ^2.3.0 - TypeScript helper library providing shared helper functions, enabled by importHelpers in tsconfig.json.",
+        "source_file": "dependencies.md",
+        "location": "tslib"
+    },
+    {
+        "type": "dependency",
+        "description": "zone.js ~0.15.0 - Angular's change-detection mechanism, patching browser async APIs to trigger re-renders. Explicitly imported in main.ts.",
+        "source_file": "dependencies.md",
+        "location": "zone.js"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/cli ^20.0.0 - Angular command-line interface providing the ng command for development tasks like serve, build, and test.",
+        "source_file": "dependencies.md",
+        "location": "@angular/cli"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/build ^20.0.0 - Official Angular application builder based on esbuild and Vite, replacing the older @angular-devkit/build-angular.",
+        "source_file": "dependencies.md",
+        "location": "@angular/build"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/compiler-cli ^20.0.0 - Angular template compiler, invoked during the build process to compile HTML templates and decorators into JavaScript.",
+        "source_file": "dependencies.md",
+        "location": "@angular/compiler-cli"
+    },
+    {
+        "type": "dependency",
+        "description": "typescript ~5.8.0 - TypeScript language compiler, providing type checking and transpilation. Configured with strict type checks and modern JavaScript target (ES2022).",
+        "source_file": "dependencies.md",
+        "location": "typescript"
+    },
+    {
+        "type": "decision",
+        "description": "Tasks are rendered using *ngFor directive, displaying various task details with specific CSS classes and color-coding for priority.",
+        "source_file": "features.md",
+        "location": "Task List Display"
+    },
+    {
+        "type": "decision",
+        "description": "Status filter uses a <select> element bound to filterStatus, with options to show all tasks or filter by specific statuses.",
+        "source_file": "features.md",
+        "location": "Status Filter"
+    },
+    {
+        "type": "decision",
+        "description": "Task completion toggle logic: If task status is 'Completed', it's set to 'Open'; otherwise, it's set to 'Completed'.",
+        "source_file": "features.md",
+        "location": "Toggle Task Completion"
+    },
+    {
+        "type": "decision",
+        "description": "Task deletion is immediate with no confirmation, using the deleteTask method to filter out the task by its ID.",
+        "source_file": "features.md",
+        "location": "Delete Task"
+    },
+    {
+        "type": "decision",
+        "description": "New task modal form includes various fields with default values and validation for the title field.",
+        "source_file": "features.md",
+        "location": "Add New Task (Modal Form)"
+    },
+    {
+        "type": "decision",
+        "description": "Summary statistics cards use countStatus and countPriority methods to display live task counts based on status and priority.",
+        "source_file": "features.md",
+        "location": "Summary Statistics Cards"
+    },
+    {
+        "type": "decision",
+        "description": "Project cards display hard-coded progress values and a static 'Active' badge, with no dynamic updates based on task data.",
+        "source_file": "features.md",
+        "location": "Projects Section"
+    },
+    {
+        "type": "decision",
+        "description": "Welcome banner displays a fixed greeting and the current date, formatted using Intl.DateTimeFormat at component construction time.",
+        "source_file": "features.md",
+        "location": "Welcome Banner and Date Display"
+    },
+    {
+        "type": "decision",
+        "description": "Empty state message is displayed when no tasks match the current filter, providing user feedback for an empty list.",
+        "source_file": "features.md",
+        "location": "Empty State Message"
+    },
+    {
+        "type": "decision",
+        "description": "Responsive layout adjustments for different screen sizes, including changes to sidebar width, stats grid, and project grid.",
+        "source_file": "features.md",
+        "location": "Responsive Layout"
+    },
+    {
+        "type": "warning",
+        "description": "Sidebar 'Completed Tasks' button lacks visual feedback for active state, causing UI inconsistency.",
+        "source_file": "features.md",
+        "location": "Status Filter"
+    },
+    {
+        "type": "warning",
+        "description": "Project progress bars are static and do not reflect actual task completion data.",
+        "source_file": "features.md",
+        "location": "Static Project Progress"
+    },
+    {
+        "type": "warning",
+        "description": "Project status badges are hard-coded as 'Active' with no mechanism to update project status.",
+        "source_file": "features.md",
+        "location": "Fixed 'Active' Project Status Badge"
+    },
+    {
+        "type": "warning",
+        "description": "Assignee field in the task form is free-text with no user validation or autocomplete.",
+        "source_file": "features.md",
+        "location": "Assignee Field Has No User List"
+    },
+    {
+        "type": "warning",
+        "description": "Project field in the task form is disconnected from the projects array, with hard-coded options in the template.",
+        "source_file": "features.md",
+        "location": "Project Field Disconnected from Projects Array"
+    },
+    {
+        "type": "warning",
+        "description": "No functionality to edit tasks after creation, only toggle completion and delete.",
+        "source_file": "features.md",
+        "location": "No Edit Functionality"
+    },
+    {
+        "type": "warning",
+        "description": "Tasks are displayed in insertion order with no sorting controls available.",
+        "source_file": "features.md",
+        "location": "No Sorting"
+    },
+    {
+        "type": "warning",
+        "description": "Due dates are not validated or compared to the current date, resulting in no overdue task highlighting.",
+        "source_file": "features.md",
+        "location": "No Due-Date Validation or Overdue Highlighting"
+    },
+    {
+        "type": "decision",
+        "description": "The application is implemented as a single standalone component with no module system, using Angular's standalone API for simplicity in a prototype.",
+        "source_file": "technical-decisions.md",
+        "location": "1. Single Standalone Component, No Module System"
+    },
+    {
+        "type": "decision",
+        "description": "All application logic is contained within a single file (`app.component.ts`) to reduce onboarding friction for learners, despite trade-offs in maintainability and testability.",
+        "source_file": "technical-decisions.md",
+        "location": "2. All Application Logic in One File"
+    },
+    {
+        "type": "decision",
+        "description": "State is stored in memory with no persistence mechanisms, appropriate for a demo but requiring at least `localStorage` for real use.",
+        "source_file": "technical-decisions.md",
+        "location": "3. In-Memory State, No Persistence"
+    },
+    {
+        "type": "decision",
+        "description": "Zone.js is used for change detection instead of Angular's zoneless change detection, leveraging the default setup for simplicity in a prototype.",
+        "source_file": "technical-decisions.md",
+        "location": "4. Zone.js-Based Change Detection (Not Signals)"
+    },
+    {
+        "type": "decision",
+        "description": "Templates and styles are inlined within the component file to minimize the number of files, despite reduced IDE support.",
+        "source_file": "technical-decisions.md",
+        "location": "5. Inlined Template and Styles"
+    },
+    {
+        "type": "decision",
+        "description": "TypeScript strict mode is enabled with additional strictness flags to catch more bugs at compile time, though some minor gaps remain.",
+        "source_file": "technical-decisions.md",
+        "location": "6. TypeScript Strict Mode Enabled"
+    },
+    {
+        "type": "decision",
+        "description": "The `@angular/build:application` builder (esbuild + Vite) is used instead of Webpack for faster builds and alignment with modern Angular practices.",
+        "source_file": "technical-decisions.md",
+        "location": "7. `@angular/build:application` (esbuild + Vite) Instead of Webpack"
+    },
+    {
+        "type": "decision",
+        "description": "Seed data and project options are hard-coded, suitable for a demo or exercise project, though form options are not dynamically generated from the `projects` array.",
+        "source_file": "technical-decisions.md",
+        "location": "8. Hard-Coded Seed Data and Project Options"
+    },
+    {
+        "type": "decision",
+        "description": "RTL layout is implemented using the HTML `dir=\"rtl\"` attribute at the document level for a fully RTL application in Hebrew.",
+        "source_file": "technical-decisions.md",
+        "location": "9. RTL Layout via HTML `dir=\"rtl\"` Attribute"
+    },
+    {
+        "type": "decision",
+        "description": "The `emptyDraft()` function uses `Omit<Task, 'id' | 'status'>` to enforce business constraints in the type system, ensuring new tasks lack user-specified IDs or initial status.",
+        "source_file": "technical-decisions.md",
+        "location": "10. `emptyDraft()` Return Type Uses `Omit<Task, 'id' | 'status'>`"
+    },
+    {
+        "type": "decision",
+        "description": "No testing infrastructure is set up, consistent with the project being a prototype rather than production software.",
+        "source_file": "technical-decisions.md",
+        "location": "11. No Testing Infrastructure"
+    },
+    {
+        "type": "decision",
+        "description": "The Angular router is installed but not used, as there is no `provideRouter()` call or `RouterOutlet` in the template, likely included automatically in the scaffold.",
+        "source_file": "technical-decisions.md",
+        "location": "12. No `provideRouter()` Despite `@angular/router` Being Installed"
+    },
+    {
+        "type": "dependency",
+        "description": "Angular's standalone API is used for the application component, avoiding legacy `NgModule` boilerplate.",
+        "source_file": "technical-decisions.md",
+        "location": "1. Single Standalone Component, No Module System"
+    },
+    {
+        "type": "dependency",
+        "description": "Zone.js is imported and used for change detection, adding a small runtime overhead but requiring no extra setup.",
+        "source_file": "technical-decisions.md",
+        "location": "4. Zone.js-Based Change Detection (Not Signals)"
+    },
+    {
+        "type": "dependency",
+        "description": "The `@angular/build:application` builder (esbuild + Vite) is used for faster builds instead of the legacy Webpack builder.",
+        "source_file": "technical-decisions.md",
+        "location": "7. `@angular/build:application` (esbuild + Vite) Instead of Webpack"
+    },
+    {
+        "type": "dependency",
+        "description": "@angular/router is installed but unused, included automatically in the standard Angular scaffold.",
+        "source_file": "technical-decisions.md",
+        "location": "12. No `provideRouter()` Despite `@angular/router` Being Installed"
+    },
+    {
+        "type": "warning",
+        "description": "A task with status 'בתהליך' ('In Progress') is treated as non-completed, leading to data loss when toggling the status via the UI.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-1. Toggle Destroys 'In Progress' Status"
+    },
+    {
+        "type": "warning",
+        "description": "The `filterStatus` field is typed as `string`, allowing invalid assignments that silently break task filtering. It should be typed as a union of valid statuses.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-2. `filterStatus` Is Typed as `string`, Not a Union Type"
+    },
+    {
+        "type": "warning",
+        "description": "Task submission failures due to empty titles provide no feedback to the user, making the action appear to do nothing.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-3. No Feedback When Task Submission Fails Validation"
+    },
+    {
+        "type": "warning",
+        "description": "The `today` date in the welcome banner does not update dynamically, remaining static even after midnight.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-4. `today` Date Never Updates"
+    },
+    {
+        "type": "warning",
+        "description": "The `nextId` counter is not derived from actual task IDs, risking duplicate IDs if seed tasks change or external tasks are added.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-5. `nextId` Is Not Derived from Actual Task IDs"
+    },
+    {
+        "type": "warning",
+        "description": "The sidebar's active state is static, not updating to reflect the current filter or view.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-6. Sidebar Active State Is Static"
+    },
+    {
+        "type": "warning",
+        "description": "Task titles are not trimmed when saved, while descriptions are, leading to inconsistent data storage.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "B-7. Description Is Trimmed but Title Is Not"
+    },
+    {
+        "type": "warning",
+        "description": "All task data is stored in memory, with no persistence mechanism, causing data loss on page refresh or tab close.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-1. No Data Persistence"
+    },
+    {
+        "type": "warning",
+        "description": "Tasks cannot be edited after creation; only status toggling and deletion are supported.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-2. No Task Editing"
+    },
+    {
+        "type": "warning",
+        "description": "Project progress values are hard-coded and do not update dynamically based on task changes.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-3. Project Progress Is Static"
+    },
+    {
+        "type": "warning",
+        "description": "No sorting or search functionality is implemented for tasks, limiting usability.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-4. No Sorting or Search"
+    },
+    {
+        "type": "warning",
+        "description": "Due dates are stored as plain strings with no validation or overdue indication.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-5. No Due Date Validation or Overdue Indication"
+    },
+    {
+        "type": "warning",
+        "description": "The project `<select>` element is not dynamically populated from the `projects` array, making it static and unmaintainable.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-6. Project `<select>` Disconnected from `projects` Array"
+    },
+    {
+        "type": "warning",
+        "description": "No user management system exists; the 'assignee' field is free-text with no authentication or user registry.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-7. No User Management"
+    },
+    {
+        "type": "warning",
+        "description": "No tests are implemented for the application, increasing the risk of bugs and regressions.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "M-8. No Tests"
+    },
+    {
+        "type": "warning",
+        "description": "User input is not sanitized beyond trimming titles, potentially allowing XSS if raw HTML is rendered elsewhere.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "S-1. No Input Sanitisation Beyond `title.trim()`"
+    },
+    {
+        "type": "warning",
+        "description": "The application lacks authentication and authorization, making all task data accessible and modifiable by anyone.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "S-2. No Authentication or Authorisation"
+    },
+    {
+        "type": "warning",
+        "description": "External font loading from Google Fonts introduces privacy concerns, offline issues, and CSP requirements.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "S-3. External Font Load from Google Fonts"
+    },
+    {
+        "type": "warning",
+        "description": "Interactive elements like check and delete buttons lack task-specific `aria-label` descriptions, hindering screen reader usability.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-1. `aria-label` on Interactive Elements Is Partial"
+    },
+    {
+        "type": "warning",
+        "description": "Modals do not trap focus, allowing keyboard users to navigate outside the modal.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-2. Modal Does Not Trap Focus"
+    },
+    {
+        "type": "warning",
+        "description": "Modals lack `aria-modal` and related attributes, causing screen readers to mishandle them.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-3. No `aria-modal` on Modal"
+    },
+    {
+        "type": "warning",
+        "description": "The sidebar is hidden on small screens with no alternative navigation, limiting mobile usability.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-4. Sidebar Hidden via `display: none` at 650 px"
+    },
+    {
+        "type": "warning",
+        "description": "The status filter `<select>` has an `aria-label` but no visible label, confusing sighted users.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-5. Status Filter `<select>` Has `aria-label` but No Visible Label"
+    },
+    {
+        "type": "warning",
+        "description": "Priority indicators rely solely on color, making them inaccessible to users with color vision deficiencies.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-6. Colour Used as the Only Priority Indicator"
+    },
+    {
+        "type": "warning",
+        "description": "Delete buttons lack visible focus styles, making keyboard navigation difficult.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "A-7. `×` Delete Button Has No Visible Focus Style"
+    },
+    {
+        "type": "warning",
+        "description": "The monolithic component structure prevents unit testing of individual functions without loading the entire Angular component.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "T-1. Monolithic Component Prevents Unit Testing"
+    },
+    {
+        "type": "warning",
+        "description": "Unused Angular dependencies (`@angular/router`, `@angular/animations`) increase bundle size and introduce potential side effects.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "T-2. Unused Dependencies Increase Bundle Size"
+    },
+    {
+        "type": "warning",
+        "description": "Minified inline styles in the component are hard to maintain and lack IDE support.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "T-3. Minified Inline Styles Are Hard to Maintain"
+    },
+    {
+        "type": "warning",
+        "description": "No output directory is explicitly configured in `angular.json`, relying on Angular CLI's default.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "T-4. No Output Directory Configured in `angular.json`"
+    },
+    {
+        "type": "dependency",
+        "description": "The application uses Angular and relies on Google Fonts for custom typography.",
+        "source_file": "warnings-and-limitations.md",
+        "location": "S-3. External Font Load from Google Fonts"
+    }
+]

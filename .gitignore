@@ -1,0 +1,17 @@
+node_modules
+
+# Angular cache
+.angular/
+
+# Python virtual environments
+.venv/
+.venv*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# API keys and environment variables
+.env
+**/.env
